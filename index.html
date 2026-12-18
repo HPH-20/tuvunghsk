@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSK 1–6 Vocabulary Studio | Học Từ Vựng Tiếng Trung Khoa Học</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="hanzi-badge">汉</span>
+      <div>
+        <h1>HSK 1–6 Vocabulary Studio</h1>
+        <p class="subtitle">Cấu trúc từ gốc · Lặp lại ngắt quãng · Ngữ cảnh thực tế</p>
+      </div>
+    </div>
+
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-pill">Tổng từ: <strong id="totalCount">0</strong></div>
+      <div class="stat-pill">Đã thuộc: <strong id="masteredCount">0</strong></div>
+      <div class="stat-pill">Cần ôn hôm nay: <strong id="dueCount">0</strong></div>
+    </div>
+  </header>
+
+  <nav class="mode-tabs" role="tablist">
+    <button class="tab-btn active" data-tab="explorer">Khám phá & Từ gốc</button>
+    <button class="tab-btn" data-tab="srs">Ôn tập ngắt quãng (SRS)</button>
+    <button class="tab-btn" data-tab="outline">Dàn ý từ khóa (Nói/Viết)</button>
+    <button class="tab-btn" data-tab="data-loader">Nạp dữ liệu JSON</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: KHÁM PHÁ & TỪ GỐC -->
+    <section id="tab-explorer" class="tab-panel active">
+      <div class="controls-card">
+        <div class="filter-row">
+          <div class="level-buttons" id="levelButtons">
+            <button class="chip active" data-level="ALL">Tất cả</button>
+            <button class="chip" data-level="HSK1">HSK 1</button>
+            <button class="chip" data-level="HSK2">HSK 2</button>
+            <button class="chip" data-level="HSK3">HSK 3</button>
+            <button class="chip" data-level="HSK4">HSK 4</button>
+            <button class="chip" data-level="HSK5">HSK 5</button>
+            <button class="chip" data-level="HSK6">HSK 6</button>
+          </div>
+
+          <div class="topic-select-wrap">
+            <label for="topicSelect">Chủ đề:</label>
+            <select id="topicSelect">
+              <option value="ALL">Tất cả chủ đề</option>
+              <option value="Gia đình & Con người">Gia đình & Con người</option>
+              <option value="Học tập & Công việc">Học tập & Công việc</option>
+              <option value="Đời sống & Ẩm thực">Đời sống & Ẩm thực</option>
+              <option value="Xã hội & Tâm lý">Xã hội & Tâm lý</option>
+              <option value="Giao tiếp & Ngữ pháp">Giao tiếp & Ngữ pháp</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Tìm chữ Hán, Pinyin, nghĩa tiếng Việt hoặc từ trong câu ví dụ..."
+          />
+          <button id="togglePinyinBtn" class="btn-secondary">Ẩn/Hiện Pinyin</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="word-list-panel" id="wordList"></div>
+
+        <aside class="detail-panel" id="detailPanel">
+          <p class="empty-hint">Chọn một từ ở danh sách bên trái để xem phân tích từ gốc, ngữ cảnh và cụm từ liên quan.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: ÔN TẬP NGẮT QUÃNG (SRS) -->
+    <section id="tab-srs" class="tab-panel">
+      <div class="srs-header-bar">
+        <div>
+          <h2>Phiên ôn tập chủ động (Spaced Repetition)</h2>
+          <p class="muted">Đánh giá mức độ nhớ để tự động điều chỉnh khoảng cách ôn tập tiếp theo.</p>
+        </div>
+        <select id="srsLevelFilter">
+          <option value="ALL">Mọi cấp độ HSK</option>
+          <option value="HSK1">HSK 1</option>
+          <option value="HSK2">HSK 2</option>
+          <option value="HSK3">HSK 3</option>
+          <option value="HSK4">HSK 4</option>
+          <option value="HSK5">HSK 5</option>
+          <option value="HSK6">HSK 6</option>
+        </select>
+      </div>
+
+      <div id="srsCardContainer" class="srs-card-wrap"></div>
+    </section>
+
+    <!-- TAB 3: DÀN Ý TỪ KHÓA -->
+    <section id="tab-outline" class="tab-panel">
+      <div class="outline-card">
+        <h2>Luyện phản xạ nói & viết bằng Dàn ý từ khóa</h2>
+        <p class="muted">
+          Thay vì học thuộc văn mẫu, hãy chọn chủ đề và tự động rút trích từ vựng trọng tâm làm điểm neo triển khai ý trong 2–3 phút.
+        </p>
+
+        <div class="outline-controls">
+          <select id="outlineTopic">
+            <option value="Học tập & Công việc">Học tập & Công việc</option>
+            <option value="Gia đình & Con người">Gia đình & Con người</option>
+            <option value="Đời sống & Ẩm thực">Đời sống & Ẩm thực</option>
+            <option value="Xã hội & Tâm lý">Xã hội & Tâm lý</option>
+          </select>
+          <select id="outlineLevel">
+            <option value="HSK3">HSK 3</option>
+            <option value="HSK4" selected>HSK 4</option>
+            <option value="HSK5">HSK 5</option>
+            <option value="HSK6">HSK 6</option>
+          </select>
+          <button id="generateOutlineBtn" class="btn-primary">Tạo dàn ý từ khóa</button>
+        </div>
+
+        <div id="outlineResult" class="outline-result"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NẠP DỮ LIỆU JSON -->
+    <section id="tab-data-loader" class="tab-panel">
+      <div class="outline-card">
+        <h2>Kết nối bộ dữ liệu HSK 1–6 (5.002 từ)</h2>
+        <p class="muted">
+          Ứng dụng mặc định đọc file <code>hsk-data.json</code> cùng thư mục. Nếu mở trực tiếp file HTML trên máy mà trình duyệt chặn <code>fetch</code>, bạn có thể chọn file <code>hsk-data.json</code> tại đây.
+        </p>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" />
+        <p id="loaderStatus" class="status-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
